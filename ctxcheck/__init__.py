@@ -1,4 +1,4 @@
-"""ctxverify - verify that a context manifest actually resolves."""
+"""ctxcheck - verify that a context manifest actually resolves."""
 
 from .cli import VERSION, main
 

@@ -19,7 +19,7 @@ EXIT_FATAL = 2
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="ctxverify",
+        prog="ctxcheck",
         description="Verify that a context manifest actually resolves: declared inputs exist, "
                     "referenced sections still exist, budgets hold.",
     )
@@ -37,8 +37,8 @@ def build_parser():
                         help="lowest severity that makes the command exit 1 (default: error)")
     parser.add_argument("--budget-tokens", type=int, metavar="N",
                         help="apply this token budget to every stage that does not declare one")
-    parser.add_argument("--config", metavar="PATH", help="path to a .ctxverify.json to use instead of the default")
-    parser.add_argument("--init", action="store_true", help="write a starter .ctxverify.json and exit")
+    parser.add_argument("--config", metavar="PATH", help="path to a .ctxcheck.json to use instead of the default")
+    parser.add_argument("--init", action="store_true", help="write a starter .ctxcheck.json and exit")
     parser.add_argument("--version", action="store_true", help="print the version and exit")
     return parser
 
@@ -59,7 +59,7 @@ def load_baseline(path):
 
 def write_baseline(path, result):
     payload = {
-        "tool": "ctxverify",
+        "tool": "ctxcheck",
         "version": VERSION,
         "root": result.root,
         "findings": [f.as_dict() for f in result.sorted_findings()],
@@ -100,7 +100,7 @@ def main(argv=None):
 
     root = os.path.abspath(args.path)
     if not os.path.isdir(root):
-        print("ctxverify: %s is not a folder" % args.path, file=sys.stderr)
+        print("ctxcheck: %s is not a folder" % args.path, file=sys.stderr)
         return EXIT_FATAL
 
     if args.init:
@@ -122,8 +122,8 @@ def main(argv=None):
 
     if not ctx.docs:
         message = "no markdown files found under %s" % root
-        print("ctxverify: %s" % message, file=sys.stderr)
-        print("ctxverify: refusing to report success on an empty tree - check the path", file=sys.stderr)
+        print("ctxcheck: %s" % message, file=sys.stderr)
+        print("ctxcheck: refusing to report success on an empty tree - check the path", file=sys.stderr)
         payload = {"root": root, "fatal": message, "counts": {"error": 0, "warning": 0, "info": 0},
                    "coverage": {}, "findings": [], "baselined": 0}
         if args.json:
@@ -146,7 +146,7 @@ def main(argv=None):
 
     if args.write_baseline:
         if not args.baseline:
-            print("ctxverify: --write-baseline needs --baseline PATH", file=sys.stderr)
+            print("ctxcheck: --write-baseline needs --baseline PATH", file=sys.stderr)
             return EXIT_FATAL
         write_baseline(args.baseline, result)
 

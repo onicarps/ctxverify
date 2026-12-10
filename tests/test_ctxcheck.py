@@ -1,4 +1,4 @@
-"""Tests for ctxverify.
+"""Tests for ctxcheck.
 
 Run with: python3 -m unittest discover -s tests -v
 """
@@ -14,8 +14,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ctxverify import checks, md  # noqa: E402
-from ctxverify.cli import main  # noqa: E402
+from ctxcheck import checks, md  # noqa: E402
+from ctxcheck.cli import main  # noqa: E402
 
 
 def write(root, rel, text):
@@ -30,7 +30,7 @@ def write(root, rel, text):
 
 class Base(unittest.TestCase):
     def setUp(self):
-        self.root = tempfile.mkdtemp(prefix="ctxverify-test-")
+        self.root = tempfile.mkdtemp(prefix="ctxcheck-test-")
         self.addCleanup(shutil.rmtree, self.root, True)
 
     def run_cli(self, *args):
@@ -350,7 +350,7 @@ class CliTests(Base):
         write(self.root, "CONTEXT.md", "# Context\n")
         code, out = self.run_cli(self.root, "--init")
         self.assertEqual(code, 0)
-        path = os.path.join(self.root, ".ctxverify.json")
+        path = os.path.join(self.root, ".ctxcheck.json")
         self.assertTrue(os.path.isfile(path))
         first = open(path, "r", encoding="utf-8").read()
         code, out = self.run_cli(self.root, "--init")
@@ -359,7 +359,7 @@ class CliTests(Base):
 
     def test_severity_override_makes_an_error_an_info(self):
         write(self.root, "CONTEXT.md", "## Inputs\n\n| File/Location | Section/Scope |\n|---|---|\n| `gone.md` | Full file |\n")
-        write(self.root, ".ctxverify.json", json.dumps({"severity": {"path.missing": "info"}}))
+        write(self.root, ".ctxcheck.json", json.dumps({"severity": {"path.missing": "info"}}))
         code, data = self.run_json(self.root)
         self.assertEqual(code, 0)
         self.assertEqual(data["findings"][0]["severity"], "info")

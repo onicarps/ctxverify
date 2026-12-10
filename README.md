@@ -1,13 +1,13 @@
-# ctxverify
+# ctxcheck
 
 A context manifest is a promise: this stage loads these files, these sections, within this budget. Nothing checks that the promise still holds. Rename a heading and the routing quietly loads nothing. Move a file and the stage runs on half its context. Nobody notices until the output is wrong and the reason is invisible.
 
-`ctxverify` reads a folder of markdown and tells you whether the manifest resolves.
+`ctxcheck` reads a folder of markdown and tells you whether the manifest resolves.
 
 ```
-$ ctxverify .
+$ ctxcheck .
 
-ctxverify 0.1.0
+ctxcheck 0.1.0
 root: /path/to/workspace
 scanned: 127 markdown files (81 other files skipped)
 conventions found: 19 Inputs tables, 19 stages, 0 declared budgets
@@ -42,24 +42,26 @@ That is a real run against [RinDig/Interpretable-Context-Methodology](https://gi
 No dependencies. Python 3.8 or newer.
 
 ```
-pip install .
+pip install ctxcheck
 ```
 
-or run it straight from a checkout:
+Or run it straight from a checkout, with nothing installed:
 
 ```
-python3 -m ctxverify /path/to/workspace
+python3 -m ctxcheck /path/to/workspace
 ```
+
+The PyPI package and the command are both `ctxcheck`. The repository is `onicarps/ctxverify`, which is also how the GitHub Action is referenced.
 
 ## Use
 
 ```
-ctxverify [path]                 # verify a folder (default: .)
-ctxverify . --json               # machine-readable report
-ctxverify . --fail-on warning    # fail on warnings too
-ctxverify . --init               # write a starter .ctxverify.json
-ctxverify . --manifest-out manifest.json
-ctxverify . --baseline .ctxverify-baseline.json
+ctxcheck [path]                 # verify a folder (default: .)
+ctxcheck . --json               # machine-readable report
+ctxcheck . --fail-on warning    # fail on warnings too
+ctxcheck . --init               # write a starter .ctxcheck.json
+ctxcheck . --manifest-out manifest.json
+ctxcheck . --baseline .ctxcheck-baseline.json
 ```
 
 Exit codes: `0` nothing at or above the fail-on level, `1` findings at or above it, `2` fatal (bad path, no markdown).
@@ -80,7 +82,7 @@ Exit codes: `0` nothing at or above the fail-on level, `1` findings at or above 
 | `stage.output-missing` | A declared output does not exist yet | info |
 | `stage.no-verdict` | A declared check file has no parseable verdict line | warning |
 
-Every severity can be changed per code in `.ctxverify.json`.
+Every severity can be changed per code in `.ctxcheck.json`.
 
 ### What counts as a declared reference
 
@@ -116,20 +118,20 @@ jobs:
 | --- | --- | --- |
 | `path` | `.` | Folder to verify, relative to the workspace |
 | `fail-on` | `error` | Lowest severity that fails the job: `error`, `warning`, `never` |
-| `args` | | Extra arguments, such as `--baseline .ctxverify-baseline.json` |
+| `args` | | Extra arguments, such as `--baseline .ctxcheck-baseline.json` |
 | `python` | `python3` | Interpreter to use |
 
 Outputs: `errors`, `warnings`, `findings`, `json` (report path), `markdown` (summary path).
 
-The action installs nothing. It puts the action's own checkout on `PYTHONPATH` and runs `python -m ctxverify`.
+The action installs nothing. It puts the action's own checkout on `PYTHONPATH` and runs `python -m ctxcheck`.
 
 ## Adopting it on an existing repo
 
 A repo with four hundred existing findings will not get fixed before lunch, so do not start there.
 
 ```
-ctxverify . --baseline .ctxverify-baseline.json --write-baseline   # record today's state
-ctxverify . --baseline .ctxverify-baseline.json                    # fail only on new findings
+ctxcheck . --baseline .ctxcheck-baseline.json --write-baseline   # record today's state
+ctxcheck . --baseline .ctxcheck-baseline.json                    # fail only on new findings
 ```
 
 Baseline entries are keyed by a fingerprint of the code, the file and the subject, so moving a line does not resurrect a suppressed finding. Delete the file and start fresh whenever you like.
@@ -138,7 +140,7 @@ Baseline entries are keyed by a fingerprint of the code, the file and the subjec
 
 ## Configuration
 
-`.ctxverify.json`, created with `--init`:
+`.ctxcheck.json`, created with `--init`:
 
 ```json
 {

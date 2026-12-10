@@ -6,7 +6,7 @@ import fnmatch
 import json
 import os
 
-CONFIG_NAME = ".ctxverify.json"
+CONFIG_NAME = ".ctxcheck.json"
 
 DEFAULT_CONFIG = {
     "fail_on": "error",
@@ -43,7 +43,7 @@ DEFAULT_CONFIG = {
 }
 
 STARTER = {
-    "$comment": "ctxverify settings. Delete any key to fall back to the default.",
+    "$comment": "ctxcheck settings. Delete any key to fall back to the default.",
     "fail_on": "error",
     "budget_tokens": None,
     "ignore": list(DEFAULT_CONFIG["ignore"]),
@@ -62,7 +62,7 @@ def deep_merge(base, override):
 
 
 def load(root, explicit=None):
-    """Load .ctxverify.json from the root, or the file given with --config."""
+    """Load .ctxcheck.json from the root, or the file given with --config."""
     path = explicit
     if path is None:
         candidate = os.path.join(root, CONFIG_NAME)

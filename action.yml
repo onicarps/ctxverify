@@ -1,4 +1,4 @@
-name: ctxverify
+name: ctxcheck
 description: Verify that a context manifest resolves - declared inputs exist, referenced sections exist, budgets hold.
 author: onicarps
 branding:
@@ -15,7 +15,7 @@ inputs:
     required: false
     default: "error"
   args:
-    description: Extra arguments passed to ctxverify, such as --baseline .ctxverify-baseline.json.
+    description: Extra arguments passed to ctxcheck, such as --baseline .ctxcheck-baseline.json.
     required: false
     default: ""
   python:
