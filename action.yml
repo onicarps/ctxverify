@@ -1,0 +1,53 @@
+name: ctxverify
+description: Verify that a context manifest resolves - declared inputs exist, referenced sections exist, budgets hold.
+author: onicarps
+branding:
+  icon: check-circle
+  color: gray-dark
+
+inputs:
+  path:
+    description: Folder to verify, relative to the workspace.
+    required: false
+    default: "."
+  fail-on:
+    description: Lowest severity that fails the job - error, warning, or never.
+    required: false
+    default: "error"
+  args:
+    description: Extra arguments passed to ctxverify, such as --baseline .ctxverify-baseline.json.
+    required: false
+    default: ""
+  python:
+    description: Python interpreter to use. 3.8 or newer, no dependencies.
+    required: false
+    default: "python3"
+
+outputs:
+  errors:
+    description: Number of error findings.
+    value: ${{ steps.run.outputs.errors }}
+  warnings:
+    description: Number of warning findings.
+    value: ${{ steps.run.outputs.warnings }}
+  findings:
+    description: Total findings listed in the report.
+    value: ${{ steps.run.outputs.findings }}
+  json:
+    description: Path to the JSON report.
+    value: ${{ steps.run.outputs.json }}
+  markdown:
+    description: Path to the markdown report written to the job summary.
+    value: ${{ steps.run.outputs.markdown }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_PYTHON: ${{ inputs.python }}
+      run: bash "${{ github.action_path }}/.github/action-run.sh"
